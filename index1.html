@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEOUL PASTEL INTERACTIVE STUDIO</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  :root {
+    --bg-cream: #FFFDF7;
+    --grid-color: rgba(255, 166, 158, 0.14);
+    --ink: #2D2A32;
+    --ink-soft: #6E6A75;
+    
+    --butter: #FFF3B0;
+    --peach: #FFD6CC;
+    --matcha: #D8F3DC;
+    --lavender: #E5D9F2;
+    --sky: #D8E2DC;
+    --coral: #FF758F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-cream);
+    background-image: 
+      linear-gradient(to right, var(--grid-color) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, var(--grid-color) 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    padding: 24px 18px;
+    min-height: 100vh;
+  }
+
+  .wrapper {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* Header Banner + Interactive Companion */
+  .top-banner {
+    background: linear-gradient(120deg, var(--peach) 0%, var(--butter) 55%, var(--lavender) 100%);
+    border-radius: 28px;
+    padding: 24px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(255, 182, 185, 0.25);
+    border: 2px solid #fff;
+  }
+
+  .badge-pill {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--coral);
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .main-title span {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  /* Interactive Companion Widget */
+  .pet-box {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    border: 1.5px solid #fff;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+  }
+
+  .pet-box:hover { transform: scale(1.04); }
+  .pet-box:active { transform: scale(0.96); }
+
+  .pet-avatar {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    background: var(--peach);
+    padding: 10px 14px;
+    border-radius: 16px;
+    color: var(--ink);
+  }
+
+  .pet-speech {
+    font-size: 13px;
+    font-weight: 500;
+    max-width: 180px;
+    line-height: 1.3;
+  }
+
+  .time-card {
+    background: rgba(255, 255, 255, 0.75);
+    padding: 14px 22px;
+    border-radius: 20px;
+    text-align: right;
+    border: 1px solid #fff;
+  }
+
+  .clock-text { font-size: 26px; font-weight: 700; }
+  .date-text { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--ink-soft); }
+
+  /* Bento 3 Columns Layout */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.95fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 960px) {
+    .bento-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    .bento-grid { grid-template-columns: 1fr; }
+  }
+
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(45, 42, 50, 0.04);
+    border: 1.5px solid rgba(45, 42, 50, 0.06);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .card-title { font-size: 15px; font-weight: 700; }
+
+  .tag-soft {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+
+  /* Checklist */
+  .todo-form { display: flex; gap: 8px; margin-bottom: 14px; }
+
+  .todo-input {
+    flex: 1;
+    background: #F8F7FA;
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    outline: none;
+    transition: 0.2s;
+  }
+  .todo-input:focus { background: #fff; border-color: var(--coral); }
+
+  .btn-add {
+    background: var(--coral);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 0 16px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-add:hover { background: #ff5c7c; transform: scale(1.03); }
+
+  .todo-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #FAFAFC;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 13.5px;
+    transition: 0.2s;
+  }
+  .todo-item:hover { background: var(--peach); }
+
+  .todo-left { display: flex; align-items: center; gap: 10px; }
+
+  .check-circle {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--coral);
+    display: inline-block;
+  }
+
+  .todo-item.done { opacity: 0.6; background: #F3F4F6; }
+  .todo-item.done .check-circle { background: var(--coral); }
+  .todo-item.done .todo-label { text-decoration: line-through; }
+
+  .btn-del {
+    background: transparent;
+    border: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  /* Notes */
+  .note-area {
+    width: 100%;
+    height: 120px;
+    background: #FFFDF5;
+    border: 1.5px dashed #E6D8A8;
+    border-radius: 16px;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+  }
+
+  /* Matcha Pomodoro */
+  .card-matcha { background: linear-gradient(145deg, #FFFFFF 0%, var(--matcha) 100%); }
+  .timer-wrap { display: flex; align-items: center; justify-content: space-between; }
+  .timer-num { font-family: 'Space Mono', monospace; font-size: 36px; font-weight: 700; color: #1B4332; }
+  .timer-btns { display: flex; gap: 6px; }
+  .btn-pill { padding: 8px 14px; border-radius: 99px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn-start { background: #2D6A4F; color: #fff; }
+  .btn-reset { background: rgba(255,255,255,0.85); color: #2D6A4F; }
+
+  /* Ambient Sound Mixer */
+  .sound-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sound-btn {
+    padding: 12px;
+    border-radius: 16px;
+    border: 1.5px solid #EAE8F0;
+    background: #FAFAFC;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .sound-btn.playing {
+    background: var(--sky);
+    border-color: #74A892;
+    color: #1D3557;
+    box-shadow: 0 4px 12px rgba(116, 168, 146, 0.25);
+  }
+
+  /* Gacha Reward Box */
+  .card-butter { background: linear-gradient(145deg, #FFFFFF 0%, var(--butter) 100%); }
+  .gacha-display {
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 12px;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #7F4F24;
+    border: 1.5px dashed #E6B800;
+  }
+  .btn-gacha {
+    width: 100%;
+    padding: 11px;
+    border-radius: 14px;
+    border: none;
+    background: #F4A261;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-gacha:hover { background: #E76F51; transform: translateY(-1px); }
+
+  /* 3D Flip Daily Fortune Card */
+  .fortune-card {
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--peach) 100%);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #fff;
+    transition: transform 0.3s ease;
+    user-select: none;
+  }
+  .fortune-card:hover { transform: scale(1.02); }
+  .fortune-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .fortune-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+  }
+
+  /* D-Day */
+  .dday-row { display: flex; align-items: center; gap: 12px; }
+  .dday-num { font-family: 'Playfair Display', serif; font-size: 32px; font-style: italic; font-weight: 600; color: var(--coral); }
+  .dday-inputs { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .dday-inputs input {
+    background: #F8F7FA; border: 1px solid #EAE8F0; border-radius: 10px;
+    padding: 6px 10px; font-size: 12px; outline: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <!-- Header -->
+  <div class="top-banner">
+    <div>
+      <div class="badge-pill">SEOUL PLAYGROUND • V3.0</div>
+      <h1 class="main-title">My <span>Playful</span> Atelier.</h1>
+    </div>
+
+    <!-- Interactive Companion -->
+    <div class="pet-box" onclick="petInteract()" title="Bấm để chơi với bé!">
+      <div class="pet-avatar" id="pet-face">(^・ω・^ )</div>
+      <div class="pet-speech" id="pet-text">Chào bồ! Bấm vào tui để nhận năng lượng nha~</div>
+    </div>
+
+    <div class="time-card">
+      <div class="clock-text" id="clock">00:00</div>
+      <div class="date-text" id="date-str">LOADING...</div>
+    </div>
+  </div>
+
+  <!-- 3-Column Bento Grid -->
+  <div class="bento-grid">
+    
+    <!-- Cột 1: Checklist + Notes -->
+    <div class="col-stack">
+      <div class="card">
+Today's Quests
+0 DONE
+
+
+
++ Thêm
+Brain Dump & Notes
+AUTO-SAVE
+
+
+
+Matcha Focus Timer
+25 MIN
+
+
+25:00
+
+Start
+Reset
+
+
+Cozy Sound Mixer
+AUDIO
+
+
+Rainy Window
+Deep Focus
+
+D-Day Target
+COUNTDOWN
+
+
+D-0
+
+
+
+
+
+
+Self-Care Gacha
+REWARD
+
+
+Hoàn thành task rồi bấm quay thưởng nha!
+
+Quay Thưởng Ngẫu Nhiên
+Daily Tarot Note
+TAP CARD
+
+
+Tap to reveal today's vibe
+UNIVERSE MESSAGE
+
+
+// 1. Clock
+function updateClock() {
+const now = new Date();
+document.getElementById('clock').innerText = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+const options = { weekday: 'short', month: 'short', day: 'numeric' };
+document.getElementById('date-str').innerText = now.toLocaleDateString('en-US', options).toUpperCase();
+}
+setInterval(updateClock, 1000);
+updateClock();
+// 2. Interactive Pet Companion
+const petStates = [
+{ face: "(^・ω・^ )", msg: "Hôm nay làm việc từ từ thôi, không cần vội đâu!" },
+{ face: "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", msg: "Đỉnh quá! Hoàn thành thêm 1 task đi bồ ơi!" },
+{ face: "(づ｡◕‿‿◕｡)づ", msg: "Nhớ uống một ngụm nước mát nhé~" },
+{ face: "( •̀ ω •́ )✧", msg: "Bật chế độ tập trung 25 phút nào!" },
+{ face: "( ˘ ³˘)♥", msg: "Bạn đang làm tốt hơn bạn nghĩ rất nhiều đó!" }
+];
+let petIdx = 0;
+function petInteract() {
+petIdx = (petIdx + 1) % petStates.length;
+document.getElementById('pet-face').innerText = petStates[petIdx].face;
+document.getElementById('pet-text').innerText = petStates[petIdx].msg;
+}
+// 3. Todo List
+let todos = JSON.parse(localStorage.getItem('play_todos')) || [
+{ text: "Pha một ly matcha hoặc cà phê sữa", done: true },
+{ text: "Xử lý xong việc quan trọng nhất hôm nay", done: false },
+{ text: "Quay gacha tự thưởng cuối ngày", done: false }
+];
+function renderTodos() {
+const list = document.getElementById('todo-list');
+list.innerHTML = '';
+let doneCount = 0;
+todos.forEach((todo, index) => {
+if (todo.done) doneCount++;
+const li = document.createElement('li');
+li.className = todo-item ${todo.done ? 'done' : ''};
+li.innerHTML = <div class="todo-left" onclick="toggleTodo(${index})"> <span class="check-circle"></span> <span class="todo-label">${todo.text}</span> </div> <button class="btn-del" onclick="deleteTodo(${index})">✕</button>;
+list.appendChild(li);
+});
+document.getElementById('task-counter').innerText = ${doneCount}/${todos.length} DONE;
+localStorage.setItem('play_todos', JSON.stringify(todos));
+}
+function addTodo() {
+const input = document.getElementById('todo-input');
+if (input.value.trim() !== '') {
+todos.unshift({ text: input.value.trim(), done: false });
+input.value = '';
+renderTodos();
+}
+}
+document.getElementById('todo-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') addTodo(); });
+function toggleTodo(index) {
+todos[index].done = !todos[index].done;
+if (todos[index].done) {
+document.getElementById('pet-face').innerText = "٩(◕‿◕｡)۶";
+document.getElementById('pet-text').innerText = "Yay! Xong thêm một việc rồi!";
+}
+renderTodos();
+}
+function deleteTodo(index) { todos.splice(index, 1); renderTodos(); }
+renderTodos();
+// 4. Auto-save Notes
+const notesArea = document.getElementById('notes');
+notesArea.value = localStorage.getItem('play_notes') || '';
+notesArea.addEventListener('input', () => localStorage.setItem('play_notes', notesArea.value));
+// 5. Pomodoro Timer
+let timeLeft = 25 * 60;
+let timerId = null;
+function updateTimerDisplay() {
+const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+const s = (timeLeft % 60).toString().padStart(2, '0');
+document.getElementById('timer').innerText = ${m}:${s};
+}
+function startTimer() {
+if (timerId) return;
+timerId = setInterval(() => {
+if (timeLeft > 0) { timeLeft--; updateTimerDisplay(); }
+else { clearInterval(timerId); timerId = null; alert("Hết 25 phút! Quay gacha tự thưởng thôi!"); }
+}, 1000);
+}
+function resetTimer() { clearInterval(timerId); timerId = null; timeLeft = 25 * 60; updateTimerDisplay(); }
+// 6. Gacha Reward Spinner
+const rewards = [
+"Order một ly trà sữa / matcha full topping",
+"Xem 1 tập phim hoặc YouTube chill 30 phút",
+"Chợp mắt power-nap 20 phút không suy nghĩ",
+"Đi dạo hít thở khí trời & nghe nhạc",
+"Ăn một món bánh ngọt yêu thích",
+"Lướt Pinterest / TikTok giải trí 15 phút"
+];
+function spinGacha() {
+const box = document.getElementById('gacha-result');
+let count = 0;
+const spin = setInterval(() => {
+box.innerText = rewards[Math.floor(Math.random() * rewards.length)];
+count++;
+if (count > 10) {
+clearInterval(spin);
+box.style.background = "#FFF3B0";
+}
+}, 70);
+}
+// 7. Daily Fortune / Tarot Note
+const fortunes = [
+"“Một tin vui bất ngờ đang trên đường tới với bạn.”",
+"“Hôm nay là ngày tuyệt vời để bắt đầu một ý tưởng mới.”",
+"“Sự kiên nhẫn của bạn sắp mang lại quả ngọt rồi.”",
+"“Đừng quá khắt khe với bản thân, hôm nay bạn làm rất tốt.”",
+"“Hãy tin vào trực giác của bạn trong quyết định sắp tới.”"
+];
+function drawFortune() {
+const msg = fortunes[Math.floor(Math.random() * fortunes.length)];
+document.getElementById('fortune-msg').innerText = msg;
+}
+// 8. D-Day
+const ddayTitle = document.getElementById('dday-title');
+const ddayDate = document.getElementById('dday-date');
+ddayTitle.value = localStorage.getItem('play_dday_t') || 'Seoul Trip';
+ddayDate.value = localStorage.getItem('play_dday_d') || '2026-12-31';
+function calcDDay() {
+localStorage.setItem('play_dday_t', ddayTitle.value);
+localStorage.setItem('play_dday_d', ddayDate.value);
+if (!ddayDate.value) return;
+const diff = Math.ceil((new Date(ddayDate.value) - new Date().setHours(0,0,0,0)) / 86400000);
+document.getElementById('dday-display').innerText = diff > 0 ? D-${diff} : (diff === 0 ? "D-DAY" : D+${Math.abs(diff)});
+}
+ddayTitle.addEventListener('input', calcDDay);
+ddayDate.addEventListener('change', calcDDay);
+calcDDay();
+// 9. Built-in Ambient Noise Generator (Web Audio API - No external files needed)
+let audioCtx = null;
+let noiseNode = null;
+let currentSound = null;
+function toggleSound(type) {
+const btnRain = document.getElementById('btn-rain');
+const btnBrown = document.getElementById('btn-brown');
+if (currentSound === type) {
+if (noiseNode) { noiseNode.disconnect(); noiseNode = null; }
+currentSound = null;
+btnRain.classList.remove('playing');
+btnBrown.classList.remove('playing');
+return;
+}
+if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+if (noiseNode) noiseNode.disconnect();
+const bufferSize = 2 * audioCtx.sampleRate;
+const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+const output = noiseBuffer.getChannelData(0);
+let lastOut = 0.0;
+for (let i = 0; i < bufferSize; i++) {
+const white = Math.random() * 2 - 1;
+if (type === 'brown') {
+output[i] = (lastOut + (0.02 * white)) / 1.02;
+lastOut = output[i];
+output[i] *= 1.8;
+} else {
+output[i] = white * 0.15; // Rain-like soft hiss
+}
+}
+noiseNode = audioCtx.createBufferSource();
+noiseNode.buffer = noiseBuffer;
+noiseNode.loop = true;
+const filter = audioCtx.createBiquadFilter();
+filter.type = 'lowpass';
+filter.frequency.value = type === 'rain' ? 850 : 350;
+const gainNode = audioCtx.createGain();
+gainNode.gain.value = 0.25;
+noiseNode.connect(filter);
+filter.connect(gainNode);
+gainNode.connect(audioCtx.destination);
+noiseNode.start(0);
+currentSound = type;
+btnRain.classList.toggle('playing', type === 'rain');
+btnBrown.classList.toggle('playing', type === 'brown');
+}

@@ -3,610 +3,664 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEOUL PASTEL INTERACTIVE STUDIO</title>
+<title>RETRO CAFE STUDIO • MILKSHAKE BREWER</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
   :root {
-    --bg-cream: #FFFDF7;
-    --grid-color: rgba(255, 166, 158, 0.14);
-    --ink: #2D2A32;
-    --ink-soft: #6E6A75;
-    
-    --butter: #FFF3B0;
-    --peach: #FFD6CC;
-    --matcha: #D8F3DC;
-    --lavender: #E5D9F2;
-    --sky: #D8E2DC;
-    --coral: #FF758F;
+    --cream: #F6F0E2;
+    --grid-line: rgba(92, 107, 77, 0.14);
+    --olive: #5B6D49;
+    --berry: #DF6E8A;
+    --tangerine: #E67E35;
+    --espresso: #2D2622;
+    --card-bg: #FCF9F2;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background-color: var(--bg-cream);
+    background-color: var(--cream);
     background-image: 
-      linear-gradient(to right, var(--grid-color) 1.5px, transparent 1.5px),
-      linear-gradient(to bottom, var(--grid-color) 1.5px, transparent 1.5px);
-    background-size: 32px 32px;
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    padding: 24px 18px;
+      linear-gradient(to right, var(--grid-line) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, var(--grid-line) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+    color: var(--espresso);
+    font-family: 'Quicksand', sans-serif;
+    padding: 24px 16px;
     min-height: 100vh;
   }
 
-  .wrapper {
-    max-width: 1120px;
-    margin: 0 auto;
+  .wrapper { max-width: 1140px; margin: 0 auto; }
+
+  @keyframes fadeUpSpring {
+    0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* Header Banner + Interactive Companion */
-  .top-banner {
-    background: linear-gradient(120deg, var(--peach) 0%, var(--butter) 55%, var(--lavender) 100%);
-    border-radius: 28px;
-    padding: 24px 30px;
+  @keyframes floatMilkshake {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(1.5deg); }
+  }
+
+  .milkshake-svg { animation: floatMilkshake 4.5s ease-in-out infinite; }
+
+  .checker-olive {
+    width: 110px; height: 22px;
+    background-image: conic-gradient(var(--olive) 90deg, transparent 90deg 180deg, var(--olive) 180deg 270deg, transparent 270deg);
+    background-size: 22px 22px;
+  }
+  .checker-orange {
+    width: 110px; height: 22px;
+    background-image: conic-gradient(var(--tangerine) 90deg, transparent 90deg 180deg, var(--tangerine) 180deg 270deg, transparent 270deg);
+    background-size: 22px 22px;
+  }
+
+  .poster-header {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 30px rgba(45, 38, 34, 0.08);
+    position: relative;
+    overflow: hidden;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 22px;
-    box-shadow: 0 10px 30px rgba(255, 182, 185, 0.25);
-    border: 2px solid #fff;
+    gap: 18px;
+    background-image: 
+      linear-gradient(to right, rgba(91, 109, 73, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(91, 109, 73, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    animation: fadeUpSpring 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .badge-pill {
-    background: rgba(255, 255, 255, 0.85);
-    padding: 5px 14px;
-    border-radius: 99px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
+  .berry-heading {
+    font-family: 'Lora', serif;
+    font-size: 42px;
     font-weight: 700;
-    color: var(--coral);
-    display: inline-block;
-    margin-bottom: 8px;
+    color: var(--berry);
+    line-height: 1.08;
   }
-
-  .main-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 34px;
-    line-height: 1.1;
-  }
-
-  .main-title span {
-    font-style: italic;
-    color: var(--coral);
-  }
-
-  /* Interactive Companion Widget */
-  .pet-box {
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 22px;
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    cursor: pointer;
-    border: 1.5px solid #fff;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    user-select: none;
-  }
-
-  .pet-box:hover { transform: scale(1.04); }
-  .pet-box:active { transform: scale(0.96); }
-
-  .pet-avatar {
-    font-family: 'Space Mono', monospace;
-    font-size: 20px;
+  .script-line {
+    font-family: 'Dancing Script', cursive;
+    font-size: 46px;
     font-weight: 700;
-    background: var(--peach);
-    padding: 10px 14px;
+    color: var(--olive);
+    line-height: 0.95;
+    margin-top: 2px;
+    display: block;
+  }
+  .daily-quote-box {
+    background: #FFFFFF;
+    border: 1.5px dashed rgba(91, 109, 73, 0.35);
     border-radius: 16px;
-    color: var(--ink);
+    padding: 12px 18px;
+    max-width: 310px;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    z-index: 2;
+  }
+  .daily-quote-box:hover { transform: translateY(-2px); border-color: var(--berry); }
+
+  .pill-badge {
+    background: #FFFFFF;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--olive);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    display: inline-block;
   }
 
-  .pet-speech {
-    font-size: 13px;
-    font-weight: 500;
-    max-width: 180px;
-    line-height: 1.3;
-  }
-
-  .time-card {
-    background: rgba(255, 255, 255, 0.75);
-    padding: 14px 22px;
-    border-radius: 20px;
-    text-align: right;
-    border: 1px solid #fff;
-  }
-
-  .clock-text { font-size: 26px; font-weight: 700; }
-  .date-text { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--ink-soft); }
-
-  /* Bento 3 Columns Layout */
   .bento-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr 0.95fr;
+    grid-template-columns: 1.25fr 1fr 1fr;
     gap: 18px;
   }
+  @media (max-width: 960px) { .bento-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .bento-grid { grid-template-columns: 1fr; } }
 
-  @media (max-width: 960px) {
-    .bento-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 680px) {
-    .bento-grid { grid-template-columns: 1fr; }
-  }
-
-  .col-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
+  .col-stack { display: flex; flex-direction: column; gap: 18px; }
 
   .card {
-    background: #FFFFFF;
-    border-radius: 24px;
-    padding: 22px;
-    box-shadow: 0 8px 24px rgba(45, 42, 50, 0.04);
-    border: 1.5px solid rgba(45, 42, 50, 0.06);
-  }
-
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-  }
-
-  .card-title { font-size: 15px; font-weight: 700; }
-
-  .tag-soft {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    padding: 4px 10px;
-    border-radius: 99px;
-    font-weight: 700;
-  }
-
-  /* Checklist */
-  .todo-form { display: flex; gap: 8px; margin-bottom: 14px; }
-
-  .todo-input {
-    flex: 1;
-    background: #F8F7FA;
-    border: 1.5px solid transparent;
-    border-radius: 14px;
-    padding: 10px 14px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13.5px;
-    outline: none;
-    transition: 0.2s;
-  }
-  .todo-input:focus { background: #fff; border-color: var(--coral); }
-
-  .btn-add {
-    background: var(--coral);
-    color: #fff;
-    border: none;
-    border-radius: 14px;
-    padding: 0 16px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .btn-add:hover { background: #ff5c7c; transform: scale(1.03); }
-
-  .todo-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-
-  .todo-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: #FAFAFC;
-    border-radius: 14px;
-    cursor: pointer;
-    font-size: 13.5px;
-    transition: 0.2s;
-  }
-  .todo-item:hover { background: var(--peach); }
-
-  .todo-left { display: flex; align-items: center; gap: 10px; }
-
-  .check-circle {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 2px solid var(--coral);
-    display: inline-block;
-  }
-
-  .todo-item.done { opacity: 0.6; background: #F3F4F6; }
-  .todo-item.done .check-circle { background: var(--coral); }
-  .todo-item.done .todo-label { text-decoration: line-through; }
-
-  .btn-del {
-    background: transparent;
-    border: none;
-    color: var(--ink-soft);
-    cursor: pointer;
-    padding: 2px 6px;
-  }
-
-  /* Notes */
-  .note-area {
-    width: 100%;
-    height: 120px;
-    background: #FFFDF5;
-    border: 1.5px dashed #E6D8A8;
-    border-radius: 16px;
-    padding: 14px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13.5px;
-    line-height: 1.5;
-    resize: none;
-    outline: none;
-  }
-
-  /* Matcha Pomodoro */
-  .card-matcha { background: linear-gradient(145deg, #FFFFFF 0%, var(--matcha) 100%); }
-  .timer-wrap { display: flex; align-items: center; justify-content: space-between; }
-  .timer-num { font-family: 'Space Mono', monospace; font-size: 36px; font-weight: 700; color: #1B4332; }
-  .timer-btns { display: flex; gap: 6px; }
-  .btn-pill { padding: 8px 14px; border-radius: 99px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; }
-  .btn-start { background: #2D6A4F; color: #fff; }
-  .btn-reset { background: rgba(255,255,255,0.85); color: #2D6A4F; }
-
-  /* Ambient Sound Mixer */
-  .sound-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .sound-btn {
-    padding: 12px;
-    border-radius: 16px;
-    border: 1.5px solid #EAE8F0;
-    background: #FAFAFC;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-    cursor: pointer;
-    transition: 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .sound-btn.playing {
-    background: var(--sky);
-    border-color: #74A892;
-    color: #1D3557;
-    box-shadow: 0 4px 12px rgba(116, 168, 146, 0.25);
-  }
-
-  /* Gacha Reward Box */
-  .card-butter { background: linear-gradient(145deg, #FFFFFF 0%, var(--butter) 100%); }
-  .gacha-display {
-    background: rgba(255,255,255,0.85);
-    border-radius: 16px;
-    padding: 16px;
-    text-align: center;
-    margin-bottom: 12px;
-    min-height: 68px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 14px;
-    color: #7F4F24;
-    border: 1.5px dashed #E6B800;
-  }
-  .btn-gacha {
-    width: 100%;
-    padding: 11px;
-    border-radius: 14px;
-    border: none;
-    background: #F4A261;
-    color: #fff;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .btn-gacha:hover { background: #E76F51; transform: translateY(-1px); }
-
-  /* 3D Flip Daily Fortune Card */
-  .fortune-card {
-    background: linear-gradient(135deg, var(--lavender) 0%, var(--peach) 100%);
+    background: var(--card-bg);
     border-radius: 20px;
     padding: 20px;
-    text-align: center;
-    cursor: pointer;
-    min-height: 135px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid #fff;
-    transition: transform 0.3s ease;
-    user-select: none;
+    box-shadow: 0 8px 24px rgba(45, 38, 34, 0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    animation: fadeUpSpring 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .fortune-card:hover { transform: scale(1.02); }
-  .fortune-title {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 20px;
-    margin-bottom: 6px;
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(45, 38, 34, 0.1); }
+  .card.berry { background: var(--berry); color: #FFF; }
+  .card.olive { background: var(--olive); color: #FFF; }
+
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .card-title { font-family: 'Lora', serif; font-size: 20px; font-weight: 700; }
+
+  .row-gap { display: flex; gap: 8px; margin-bottom: 12px; }
+  .input-retro {
+    flex: 1; background: #FFFFFF; border: 1.5px solid rgba(91, 109, 73, 0.25);
+    border-radius: 12px; padding: 9px 12px; font-family: 'Quicksand', sans-serif; font-size: 13px; font-weight: 600; color: var(--espresso); outline: none;
   }
-  .fortune-sub {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    color: var(--ink-soft);
+  .btn-retro {
+    background: var(--tangerine); color: #FFF; border: none; border-radius: 12px;
+    padding: 9px 15px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .btn-retro:hover { transform: translateY(-2px); opacity: 0.92; }
+  .btn-retro:active { transform: scale(0.95); }
+
+  .mode-pills { display: flex; gap: 6px; margin-bottom: 10px; }
+  .mode-btn {
+    flex: 1; padding: 5px 6px; border-radius: 8px; border: 1px solid rgba(91, 109, 73, 0.2);
+    background: var(--cream); font-family: 'Quicksand', sans-serif; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .mode-btn.active { background: var(--olive); color: #FFF; border-color: var(--olive); }
+
+  .todo-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; max-height: 165px; overflow-y: auto; }
+  .todo-li {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; padding: 9px 12px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer; border-left: 4px solid var(--olive); transition: 0.2s;
+  }
+  .todo-li:hover { transform: translateX(3px); }
+  .todo-li.done { opacity: 0.55; text-decoration: line-through; border-left-color: var(--berry); font-weight: 500; }
+
+  .brew-layer { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  .gacha-result {
+    background: #FFFFFF; border: 1.5px dashed var(--tangerine); border-radius: 12px;
+    padding: 12px; text-align: center; font-size: 13px; font-weight: 700; color: var(--espresso);
+    min-height: 54px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
   }
 
-  /* D-Day */
-  .dday-row { display: flex; align-items: center; gap: 12px; }
-  .dday-num { font-family: 'Playfair Display', serif; font-size: 32px; font-style: italic; font-weight: 600; color: var(--coral); }
-  .dday-inputs { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .dday-inputs input {
-    background: #F8F7FA; border: 1px solid #EAE8F0; border-radius: 10px;
-    padding: 6px 10px; font-size: 12px; outline: none;
+  .game-arena {
+    background: var(--cream); border: 1.5px solid rgba(91, 109, 73, 0.25); border-radius: 14px;
+    height: 105px; position: relative; overflow: hidden; margin-bottom: 10px;
   }
+  .game-target {
+    position: absolute; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--berry); color: #FFF; font-weight: 700; font-size: 12px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(223, 110, 138, 0.4); transition: transform 0.1s;
+    user-select: none;
+  }
+
+  .notes-retro {
+    width: 100%; height: 105px; background: rgba(255,255,255,0.16);
+    border: 1.5px dashed rgba(255,255,255,0.5); border-radius: 12px;
+    padding: 12px; color: #FFF; font-family: 'Quicksand', sans-serif; font-size: 13px; line-height: 1.5; resize: none; outline: none;
+  }
+  .notes-retro::placeholder { color: rgba(255,255,255,0.75); }
+  /* Xếp khít toàn bộ thẻ theo dạng Masonry như Pinterest, triệt tiêu 100% khoảng trống */
+  .bento-grid {
+    display: block !important;
+    column-count: 3;
+    column-gap: 18px;
+  }
+  @media (max-width: 960px) { .bento-grid { column-count: 2; } }
+  @media (max-width: 640px) { .bento-grid { column-count: 1; } }
+  .col-stack { display: contents !important; }
+  .card { break-inside: avoid; margin-bottom: 18px; }
 </style>
 </head>
 <body>
-
 <div class="wrapper">
-  <!-- Header -->
-  <div class="top-banner">
-    <div>
-      <div class="badge-pill">SEOUL PLAYGROUND • V3.0</div>
-      <h1 class="main-title">My <span>Playful</span> Atelier.</h1>
+  <!-- POSTER HEADER -->
+  <div class="poster-header">
+    <div class="checker-olive" style="position: absolute; top: 0; right: 28px;"></div>
+    <div class="checker-orange" style="position: absolute; bottom: 0; left: 45%;"></div>
+
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <svg class="milkshake-svg" width="88" height="102" viewBox="0 0 120 140" fill="none" xmlns="http://w3.org">
+        <rect x="34" y="10" width="12" height="55" rx="4" transform="rotate(-18 34 10)" fill="#FFFDF9" stroke="#2D2622" stroke-width="2.5"/>
+        <path d="M35 22L46 19M38 33L49 30M41 44L52 41" stroke="#E67E35" stroke-width="4"/>
+        <path d="M32 62C28 48 42 40 50 42C55 32 72 32 76 44C88 44 94 54 88 64H32Z" fill="#A67B5B" stroke="#2D2622" stroke-width="2.5"/>
+        <circle cx="52" cy="48" r="3" fill="#4A3222"/>
+        <circle cx="70" cy="52" r="3.5" fill="#4A3222"/>
+        <path d="M30 62H90L80 116C79 121 74 125 68 125H52C46 125 41 121 40 116L30 62Z" fill="#D5B895" stroke="#2D2622" stroke-width="2.5"/>
+        <path d="M46 125H74L78 133H42L46 125Z" fill="#FCF9F2" stroke="#2D2622" stroke-width="2.5"/>
+      </svg>
+
+      <div>
+        <span class="pill-badge" style="margin-bottom: 8px;">Your Daily Menu</span>
+        <h1 class="berry-heading">Creative Milkshakes</h1>
+        <span class="script-line">Workspace</span>
+      </div>
     </div>
 
-    <!-- Interactive Companion -->
-    <div class="pet-box" onclick="petInteract()" title="Bấm để chơi với bé!">
-      <div class="pet-avatar" id="pet-face">(^・ω・^ )</div>
-      <div class="pet-speech" id="pet-text">Chào bồ! Bấm vào tui để nhận năng lượng nha~</div>
+    <!-- Hộp Lời Nhắn Ngẫu Nhiên Mỗi Ngày -->
+    <div class="daily-quote-box" onclick="newDailyQuote()" title="Bấm để rút lời nhắn mới!">
+      <div style="font-size: 10px; font-weight: 700; color: var(--berry); letter-spacing: 1px; margin-bottom: 4px;">
+        ✦ DAILY MESSAGE (TAP TO REFRESH)
+      </div>
+      <div id="daily-quote" style="font-family: 'Lora', serif; font-style: italic; font-size: 14px; line-height: 1.45; color: var(--espresso);">
+        “Mỗi bước nhỏ hoàn thành hôm nay đều đang đưa bạn tới gần mục tiêu lớn.”
+      </div>
     </div>
 
-    <div class="time-card">
-      <div class="clock-text" id="clock">00:00</div>
-      <div class="date-text" id="date-str">LOADING...</div>
+    <!-- Đồng hồ & Ngày tháng -->
+    <div style="text-align: right; z-index: 2;">
+      <div style="font-family: 'Lora', serif; font-size: 38px; font-weight: 700; color: var(--espresso); line-height: 1;" id="clock">00:00</div>
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--olive); margin-top: 6px;" id="date-str">LOADING...</div>
     </div>
   </div>
 
-  <!-- 3-Column Bento Grid -->
+  <!-- BẮT ĐẦU LƯỚI 3 CỘT -->
   <div class="bento-grid">
     
-    <!-- Cột 1: Checklist + Notes -->
+    <!-- CỘT 1: Today's Tasks + Daily Habits -->
     <div class="col-stack">
       <div class="card">
-Today's Quests
-0 DONE
+        <div class="checker-orange" style="position: absolute; top: 0; right: 16px; width: 68px; height: 15px; background-size: 15px 15px;"></div>
+        <div class="card-head">
+          <div class="card-title" style="color: var(--berry);">Today's Tasks</div>
+          <span class="pill-badge" style="background: var(--cream);" id="task-rate">0% DONE</span>
+        </div>
+        <div class="row-gap">
+          <input type="text" class="input-retro" id="todo-input" placeholder="Thêm đầu việc mới...">
+          <button class="btn-retro" onclick="addTodo()">+ Add</button>
+        </div>
+        <ul class="todo-ul" id="todo-list"></ul>
+      </div>
 
+      <div class="card olive">
+        <div class="card-head">
+          <div class="card-title">Daily Habits</div>
+          <span class="pill-badge">ROUTINE</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;" id="habit-list">
+          <div class="habit-item" onclick="toggleHabit(this, 0)" style="background: rgba(255,255,255,0.15); padding: 9px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;">○ Uống đủ 2L nước</div>
+          <div class="habit-item" onclick="toggleHabit(this, 1)" style="background: rgba(255,255,255,0.15); padding: 9px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;">○ Đọc sách 20 phút</div>
+          <div class="habit-item" onclick="toggleHabit(this, 2)" style="background: rgba(255,255,255,0.15); padding: 9px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;">○ Tập thể dục nhẹ</div>
+          <div class="habit-item" onclick="toggleHabit(this, 3)" style="background: rgba(255,255,255,0.15); padding: 9px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;">○ Ngủ trước 12h đêm</div>
+        </div>
+      </div>
+    </div>
+    <!-- CỘT 2: Ly Trà Sữa Pha Theo Tiến Độ + Focus Timer -->
+    <div class="col-stack">
+      <div class="card" style="text-align: center;">
+        <div class="card-head" style="margin-bottom: 6px;">
+          <div class="card-title" style="color: var(--espresso);">Brew Your Drink</div>
+          <span class="pill-badge" style="background: var(--cream); color: var(--berry);" id="brew-stage-badge">STAGE 1/4</span>
+        </div>
 
+        <!-- Ly Trà Sữa Minh Họa Nhiều Lớp -->
+        <svg width="110" height="122" viewBox="0 0 120 140" fill="none" xmlns="http://w3.org" style="margin: 0 auto;">
+          <!-- Lớp 4: Ống hút (Hiện khi đạt 100%) -->
+          <g id="layer-straw" class="brew-layer" style="opacity: 0;">
+            <rect x="34" y="10" width="12" height="55" rx="4" transform="rotate(-18 34 10)" fill="#FFFDF9" stroke="#2D2622" stroke-width="2.5"/>
+            <path d="M35 22L46 19M38 33L49 30M41 44L52 41" stroke="#E67E35" stroke-width="4"/>
+          </g>
+          <!-- Lớp 2: Nước Trà Sữa Kem Béo (Hiện khi đạt >= 40%) -->
+          <path id="layer-tea" class="brew-layer" style="opacity: 0;" d="M32 72H88L80 116C79 121 74 125 68 125H52C46 125 41 121 40 116L32 72Z" fill="#DFB895"/>
+          <!-- Lớp 1: Hạt Trân Châu (Hiện khi đạt > 0%) -->
+          <g id="layer-boba" class="brew-layer" style="opacity: 0;">
+            <circle cx="48" cy="116" r="4.5" fill="#3D2B1F"/>
+            <circle cx="58" cy="118" r="4.5" fill="#3D2B1F"/>
+            <circle cx="68" cy="116" r="4.5" fill="#3D2B1F"/>
+            <circle cx="53" cy="109" r="4" fill="#3D2B1F"/>
+            <circle cx="64" cy="109" r="4" fill="#3D2B1F"/>
+          </g>
+          <!-- Lớp 3: Kem Tươi Phủ Trên (Hiện khi đạt >= 70%) -->
+          <g id="layer-cream" class="brew-layer" style="opacity: 0;">
+            <path d="M32 64C28 50 42 42 50 44C55 34 72 34 76 46C88 46 94 56 88 66H32Z" fill="#FFFDF9" stroke="#2D2622" stroke-width="2.5"/>
+            <circle cx="54" cy="50" r="2.5" fill="#DF6E8A"/>
+            <circle cx="68" cy="54" r="2.5" fill="#E67E35"/>
+          </g>
+          <!-- Khung Ly Thủy Tinh Cố Định -->
+          <path d="M30 62H90L80 116C79 121 74 125 68 125H52C46 125 41 121 40 116L30 62Z" stroke="#2D2622" stroke-width="2.5" fill="none"/>
+          <path d="M46 125H74L78 133H42L46 125Z" fill="#FCF9F2" stroke="#2D2622" stroke-width="2.5"/>
+        </svg>
 
-+ Thêm
-Brain Dump & Notes
-AUTO-SAVE
+        <div style="font-size: 12px; font-weight: 700; color: var(--olive); margin-top: 4px;" id="brew-status-text">
+          Ly trống: Hoàn thành 1 mục tiêu để thêm trân châu!
+        </div>
+      </div>
 
+      <!-- Focus Timer -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" style="color: var(--tangerine);">Focus Timer</div>
+          <span class="pill-badge" style="background: var(--cream);" id="session-count">0 SESSIONS</span>
+        </div>
+        <div class="mode-pills">
+          <button class="mode-btn active" onclick="setMode(25, this)">25m Deep</button>
+          <button class="mode-btn" onclick="setMode(45, this)">45m Flow</button>
+          <button class="mode-btn" onclick="setMode(5, this)">5m Break</button>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-family: 'Lora', serif; font-size: 36px; font-weight: 700; line-height: 1;" id="timer">25:00</div>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn-retro" style="background: var(--olive);" id="start-btn" onclick="toggleTimer()">Start</button>
+            <button class="btn-retro" style="background: var(--cream); color: var(--espresso);" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <!-- CỘT 3: Gacha + Mini Game + Sweet Notes + Launch Day -->
+    <div class="col-stack">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" style="color: var(--tangerine);">Reward Gacha</div>
+          <span class="pill-badge" style="background: var(--cream);">TREAT</span>
+        </div>
+        <div class="gacha-result" id="gacha-box">
+          Xong việc rồi bấm rút phần thưởng nha!
+        </div>
+        <button class="btn-retro" style="width: 100%;" onclick="spinReward()">Rút Thưởng Ngẫu Nhiên</button>
+      </div>
 
-Matcha Focus Timer
-25 MIN
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" style="color: var(--olive);">Boba Catch</div>
+          <span class="pill-badge" style="background: var(--cream);" id="game-stats">SCORE: 0 | 15S</span>
+        </div>
+        <div class="game-arena" id="game-arena">
+          <div id="game-overlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700; color:var(--olive);">
+            Giải lao 15s: Bấm nhanh vào hạt hồng!
+          </div>
+          <div class="game-target" id="boba-target" style="display:none;" onclick="hitTarget()">+1</div>
+        </div>
+        <button class="btn-retro" style="width: 100%; background: var(--berry);" id="game-btn" onclick="startGame()">Chơi Giải Lao 15s</button>
+      </div>
 
+      <div class="card berry">
+        <div class="card-head">
+          <div class="card-title">Sweet Notes</div>
+          <span class="pill-badge" style="color: var(--berry);">AUTO-SAVE</span>
+        </div>
+        <textarea class="notes-retro" id="notes" placeholder="Ghi nhanh ý tưởng hoặc việc cần nhớ..."></textarea>
+      </div>
 
-25:00
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" style="color: var(--olive);">Launch Day</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="font-family: 'Lora', serif; font-size: 32px; font-weight: 700; color: var(--tangerine); line-height: 1;" id="dday-num">D-0</div>
+          <div style="display: flex; flex-direction: column; gap: 5px; flex: 1;">
+            <input type="text" class="input-retro" id="dday-title" placeholder="Tên sự kiện..." style="padding: 5px 9px; font-size: 12px;">
+            <input type="date" class="input-retro" id="dday-date" style="padding: 5px 9px; font-size: 11px;">
+          </div>
+        </div>
+      </div>
+    </div>
 
-Start
-Reset
+  </div>
+</div>
+<script>
+  // 1. Đồng hồ & Ngày tháng
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('clock').innerText = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    const options = { day: 'numeric', month: 'short', year: 'numeric' };
+    document.getElementById('date-str').innerText = now.toLocaleDateString('en-GB', options);
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
 
+  // 2. Lời nhắn ngẫu nhiên mỗi ngày
+  const dailyMessages = [
+    "“Mỗi bước nhỏ hoàn thành hôm nay đều đang đưa bạn tới gần mục tiêu lớn.”",
+    "“Đừng chờ cảm hứng tìm đến, hãy bắt đầu làm 5 phút và cảm hứng sẽ tự xuất hiện.”",
+    "“Tập trung vào một việc duy nhất ở hiện tại chính là siêu năng lực của bạn.”",
+    "“Nghỉ ngơi đúng lúc cũng quan trọng ngang với việc nỗ lực hết mình.”",
+    "“Hôm nay bạn chỉ cần làm tốt hơn phiên bản của chính mình ngày hôm qua 1%.”",
+    "“Uống một ngụm nước mát, thả lỏng vai và hoàn thành nốt mục tiêu nhé!”",
+    "“Kỷ luật nhẹ nhàng mỗi ngày sẽ tạo nên những kết quả rực rỡ bất ngờ.”"
+  ];
 
-Cozy Sound Mixer
-AUDIO
+  function initDailyQuote() {
+    const todayKey = new Date().toDateString();
+    const savedDay = localStorage.getItem('cafe_quote_day');
+    let idx = parseInt(localStorage.getItem('cafe_quote_idx'));
+    if (savedDay !== todayKey || isNaN(idx)) {
+      idx = Math.floor(Math.random() * dailyMessages.length);
+      localStorage.setItem('cafe_quote_day', todayKey);
+      localStorage.setItem('cafe_quote_idx', idx);
+    }
+    document.getElementById('daily-quote').innerText = dailyMessages[idx];
+  }
 
+  function newDailyQuote() {
+    const el = document.getElementById('daily-quote');
+    let next;
+    do {
+      next = dailyMessages[Math.floor(Math.random() * dailyMessages.length)];
+    } while (next === el.innerText);
+    el.innerText = next;
+  }
+  initDailyQuote();
 
-Rainy Window
-Deep Focus
+  // 3. Cập nhật Ly Trà Sữa theo tiến độ công việc
+  function updateMilkshakeBrew(pct) {
+    const boba = document.getElementById('layer-boba');
+    const tea = document.getElementById('layer-tea');
+    const cream = document.getElementById('layer-cream');
+    const straw = document.getElementById('layer-straw');
+    const badge = document.getElementById('brew-stage-badge');
+    const status = document.getElementById('brew-status-text');
 
-D-Day Target
-COUNTDOWN
+    boba.style.opacity = pct > 0 ? '1' : '0';
+    tea.style.opacity = pct >= 40 ? '1' : '0';
+    cream.style.opacity = pct >= 70 ? '1' : '0';
+    straw.style.opacity = pct === 100 ? '1' : '0';
 
+    if (pct === 0) {
+      badge.innerText = 'STAGE 0/4';
+      status.innerText = 'Ly trống: Hoàn thành 1 việc để thêm trân châu!';
+    } else if (pct < 40) {
+      badge.innerText = 'STAGE 1/4';
+      status.innerText = 'Đã thêm trân châu đường đen dưới đáy ly!';
+    } else if (pct < 70) {
+      badge.innerText = 'STAGE 2/4';
+      status.innerText = 'Đang rót trà sữa kem béo thơm lừng!';
+    } else if (pct < 100) {
+      badge.innerText = 'STAGE 3/4';
+      status.innerText = 'Đã phủ kem tươi! Xong nốt để cắm ống hút nào!';
+    } else {
+      badge.innerText = 'COMPLETED!';
+      status.innerText = 'Trà sữa hoàn hảo! Thưởng thức thành quả thôi!';
+    }
+  }
 
-D-0
+  // 4. Quản lý công việc
+  let todos = JSON.parse(localStorage.getItem('cafe_todos_v4')) || [
+    { text: "Hoàn thành mục tiêu quan trọng nhất hôm nay", done: false, pin: true },
+    { text: "Thưởng thức một ly milkshake / cà phê thật ngon", done: true, pin: false },
+    { text: "Tổng kết công việc cuối ngày", done: false, pin: false }
+  ];
 
+  function renderTodos() {
+    const list = document.getElementById('todo-list');
+    list.innerHTML = '';
+    todos.sort((a, b) => (a.done === b.done) ? (b.pin - a.pin) : (a.done ? 1 : -1));
 
+    let doneCount = 0;
+    todos.forEach((todo, index) => {
+      if (todo.done) doneCount++;
+      const li = document.createElement('li');
+      li.className = `todo-li ${todo.done ? 'done' : ''}`;
+      if (todo.pin && !todo.done) li.style.borderLeftColor = 'var(--tangerine)';
+      
+      li.innerHTML = `
+        <span onclick="toggleTodo(${index})" style="flex:1;">${todo.done ? '● ' : '○ '}${todo.text}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span onclick="togglePin(${index})" title="Ghim ưu tiên" style="font-size:12px; color:${todo.pin ? 'var(--tangerine)' : '#ccc'};">★</span>
+          <span onclick="deleteTodo(${index})" style="opacity:0.5; font-size:12px;">✕</span>
+        </div>
+      `;
+      list.appendChild(li);
+    });
 
+    const pct = todos.length === 0 ? 0 : Math.round((doneCount / todos.length) * 100);
+    document.getElementById('task-rate').innerText = `${pct}% DONE`;
+    updateMilkshakeBrew(pct);
+    localStorage.setItem('cafe_todos_v4', JSON.stringify(todos));
+  }
 
+  function addTodo() {
+    const input = document.getElementById('todo-input');
+    if (input.value.trim() !== '') {
+      todos.unshift({ text: input.value.trim(), done: false, pin: false });
+      input.value = '';
+      renderTodos();
+    }
+  }
+  document.getElementById('todo-input').addEventListener('keypress', e => { if (e.key === 'Enter') addTodo(); });
+  function toggleTodo(i) { todos[i].done = !todos[i].done; renderTodos(); }
+  function togglePin(i) { todos[i].pin = !todos[i].pin; renderTodos(); }
+  function deleteTodo(i) { todos.splice(i, 1); renderTodos(); }
+  renderTodos();
+  // 5. Daily Habits
+  const habitLabels = ["Uống đủ 2L nước", "Đọc sách 20 phút", "Tập thể dục nhẹ", "Ngủ trước 12h đêm"];
+  let habits = JSON.parse(localStorage.getItem('cafe_habits')) || [false, false, false, false];
+  const habitEls = document.querySelectorAll('.habit-item');
 
+  function applyHabits() {
+    habitEls.forEach((el, i) => {
+      el.innerText = `${habits[i] ? '●' : '○'} ${habitLabels[i]}`;
+      el.style.background = habits[i] ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.15)';
+    });
+  }
+  function toggleHabit(el, i) {
+    habits[i] = !habits[i];
+    localStorage.setItem('cafe_habits', JSON.stringify(habits));
+    applyHabits();
+  }
+  applyHabits();
 
-Self-Care Gacha
-REWARD
+  // 6. Focus Timer đa chế độ
+  let currentMins = 25, timeLeft = 25 * 60, timerId = null;
+  let sessions = parseInt(localStorage.getItem('cafe_sessions')) || 0;
+  document.getElementById('session-count').innerText = `${sessions} SESSIONS`;
 
+  function setMode(mins, btn) {
+    clearInterval(timerId); timerId = null;
+    document.getElementById('start-btn').innerText = 'Start';
+    currentMins = mins; timeLeft = mins * 60; updateTimer();
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
 
-Hoàn thành task rồi bấm quay thưởng nha!
+  function updateTimer() {
+    const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    const s = (timeLeft % 60).toString().padStart(2, '0');
+    document.getElementById('timer').innerText = `${m}:${s}`;
+  }
 
-Quay Thưởng Ngẫu Nhiên
-Daily Tarot Note
-TAP CARD
+  function toggleTimer() {
+    const btn = document.getElementById('start-btn');
+    if (timerId) { clearInterval(timerId); timerId = null; btn.innerText = 'Resume'; return; }
+    btn.innerText = 'Pause';
+    timerId = setInterval(() => {
+      if (timeLeft > 0) { timeLeft--; updateTimer(); }
+      else {
+        clearInterval(timerId); timerId = null; btn.innerText = 'Start';
+        if (currentMins >= 25) {
+          sessions++; localStorage.setItem('cafe_sessions', sessions);
+          document.getElementById('session-count').innerText = `${sessions} SESSIONS`;
+        }
+        alert("Hoàn thành phiên tập trung! Quay thưởng tự thưởng thôi!");
+      }
+    }, 1000);
+  }
 
+  function resetTimer() {
+    clearInterval(timerId); timerId = null;
+    document.getElementById('start-btn').innerText = 'Start';
+    timeLeft = currentMins * 60; updateTimer();
+  }
 
-Tap to reveal today's vibe
-UNIVERSE MESSAGE
+  // 7. Reward Gacha
+  const rewardPool = [
+    "Thưởng 1 ly Milkshake / Trà sữa full topping",
+    "Xem 1 tập phim hoặc video giải trí 30 phút",
+    "Chợp mắt power-nap 20 phút nạp lại năng lượng",
+    "Ăn một chiếc bánh ngọt hoặc món ăn vặt yêu thích",
+    "Nghe trọn vẹn 3 bài hát yêu thích & nhắm mắt thư giãn",
+    "Lướt mạng xã hội / Pinterest thả ga 15 phút"
+  ];
+  function spinReward() {
+    const box = document.getElementById('gacha-box');
+    let count = 0;
+    const spin = setInterval(() => {
+      box.innerText = rewardPool[Math.floor(Math.random() * rewardPool.length)];
+      count++;
+      if (count > 10) clearInterval(spin);
+    }, 65);
+  }
 
+  // 8. Mini Game Boba Catch 15s
+  let gameScore = 0, gameTime = 15, gameTimer = null;
+  function moveTarget() {
+    const arena = document.getElementById('game-arena');
+    const target = document.getElementById('boba-target');
+    const maxX = arena.clientWidth - 36;
+    const maxY = arena.clientHeight - 36;
+    target.style.left = Math.max(4, Math.floor(Math.random() * maxX)) + 'px';
+    target.style.top = Math.max(4, Math.floor(Math.random() * maxY)) + 'px';
+  }
 
-// 1. Clock
-function updateClock() {
-const now = new Date();
-document.getElementById('clock').innerText = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-const options = { weekday: 'short', month: 'short', day: 'numeric' };
-document.getElementById('date-str').innerText = now.toLocaleDateString('en-US', options).toUpperCase();
-}
-setInterval(updateClock, 1000);
-updateClock();
-// 2. Interactive Pet Companion
-const petStates = [
-{ face: "(^・ω・^ )", msg: "Hôm nay làm việc từ từ thôi, không cần vội đâu!" },
-{ face: "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", msg: "Đỉnh quá! Hoàn thành thêm 1 task đi bồ ơi!" },
-{ face: "(づ｡◕‿‿◕｡)づ", msg: "Nhớ uống một ngụm nước mát nhé~" },
-{ face: "( •̀ ω •́ )✧", msg: "Bật chế độ tập trung 25 phút nào!" },
-{ face: "( ˘ ³˘)♥", msg: "Bạn đang làm tốt hơn bạn nghĩ rất nhiều đó!" }
-];
-let petIdx = 0;
-function petInteract() {
-petIdx = (petIdx + 1) % petStates.length;
-document.getElementById('pet-face').innerText = petStates[petIdx].face;
-document.getElementById('pet-text').innerText = petStates[petIdx].msg;
-}
-// 3. Todo List
-let todos = JSON.parse(localStorage.getItem('play_todos')) || [
-{ text: "Pha một ly matcha hoặc cà phê sữa", done: true },
-{ text: "Xử lý xong việc quan trọng nhất hôm nay", done: false },
-{ text: "Quay gacha tự thưởng cuối ngày", done: false }
-];
-function renderTodos() {
-const list = document.getElementById('todo-list');
-list.innerHTML = '';
-let doneCount = 0;
-todos.forEach((todo, index) => {
-if (todo.done) doneCount++;
-const li = document.createElement('li');
-li.className = todo-item ${todo.done ? 'done' : ''};
-li.innerHTML = <div class="todo-left" onclick="toggleTodo(${index})"> <span class="check-circle"></span> <span class="todo-label">${todo.text}</span> </div> <button class="btn-del" onclick="deleteTodo(${index})">✕</button>;
-list.appendChild(li);
-});
-document.getElementById('task-counter').innerText = ${doneCount}/${todos.length} DONE;
-localStorage.setItem('play_todos', JSON.stringify(todos));
-}
-function addTodo() {
-const input = document.getElementById('todo-input');
-if (input.value.trim() !== '') {
-todos.unshift({ text: input.value.trim(), done: false });
-input.value = '';
-renderTodos();
-}
-}
-document.getElementById('todo-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') addTodo(); });
-function toggleTodo(index) {
-todos[index].done = !todos[index].done;
-if (todos[index].done) {
-document.getElementById('pet-face').innerText = "٩(◕‿◕｡)۶";
-document.getElementById('pet-text').innerText = "Yay! Xong thêm một việc rồi!";
-}
-renderTodos();
-}
-function deleteTodo(index) { todos.splice(index, 1); renderTodos(); }
-renderTodos();
-// 4. Auto-save Notes
-const notesArea = document.getElementById('notes');
-notesArea.value = localStorage.getItem('play_notes') || '';
-notesArea.addEventListener('input', () => localStorage.setItem('play_notes', notesArea.value));
-// 5. Pomodoro Timer
-let timeLeft = 25 * 60;
-let timerId = null;
-function updateTimerDisplay() {
-const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
-const s = (timeLeft % 60).toString().padStart(2, '0');
-document.getElementById('timer').innerText = ${m}:${s};
-}
-function startTimer() {
-if (timerId) return;
-timerId = setInterval(() => {
-if (timeLeft > 0) { timeLeft--; updateTimerDisplay(); }
-else { clearInterval(timerId); timerId = null; alert("Hết 25 phút! Quay gacha tự thưởng thôi!"); }
-}, 1000);
-}
-function resetTimer() { clearInterval(timerId); timerId = null; timeLeft = 25 * 60; updateTimerDisplay(); }
-// 6. Gacha Reward Spinner
-const rewards = [
-"Order một ly trà sữa / matcha full topping",
-"Xem 1 tập phim hoặc YouTube chill 30 phút",
-"Chợp mắt power-nap 20 phút không suy nghĩ",
-"Đi dạo hít thở khí trời & nghe nhạc",
-"Ăn một món bánh ngọt yêu thích",
-"Lướt Pinterest / TikTok giải trí 15 phút"
-];
-function spinGacha() {
-const box = document.getElementById('gacha-result');
-let count = 0;
-const spin = setInterval(() => {
-box.innerText = rewards[Math.floor(Math.random() * rewards.length)];
-count++;
-if (count > 10) {
-clearInterval(spin);
-box.style.background = "#FFF3B0";
-}
-}, 70);
-}
-// 7. Daily Fortune / Tarot Note
-const fortunes = [
-"“Một tin vui bất ngờ đang trên đường tới với bạn.”",
-"“Hôm nay là ngày tuyệt vời để bắt đầu một ý tưởng mới.”",
-"“Sự kiên nhẫn của bạn sắp mang lại quả ngọt rồi.”",
-"“Đừng quá khắt khe với bản thân, hôm nay bạn làm rất tốt.”",
-"“Hãy tin vào trực giác của bạn trong quyết định sắp tới.”"
-];
-function drawFortune() {
-const msg = fortunes[Math.floor(Math.random() * fortunes.length)];
-document.getElementById('fortune-msg').innerText = msg;
-}
-// 8. D-Day
-const ddayTitle = document.getElementById('dday-title');
-const ddayDate = document.getElementById('dday-date');
-ddayTitle.value = localStorage.getItem('play_dday_t') || 'Seoul Trip';
-ddayDate.value = localStorage.getItem('play_dday_d') || '2026-12-31';
-function calcDDay() {
-localStorage.setItem('play_dday_t', ddayTitle.value);
-localStorage.setItem('play_dday_d', ddayDate.value);
-if (!ddayDate.value) return;
-const diff = Math.ceil((new Date(ddayDate.value) - new Date().setHours(0,0,0,0)) / 86400000);
-document.getElementById('dday-display').innerText = diff > 0 ? D-${diff} : (diff === 0 ? "D-DAY" : D+${Math.abs(diff)});
-}
-ddayTitle.addEventListener('input', calcDDay);
-ddayDate.addEventListener('change', calcDDay);
-calcDDay();
-// 9. Built-in Ambient Noise Generator (Web Audio API - No external files needed)
-let audioCtx = null;
-let noiseNode = null;
-let currentSound = null;
-function toggleSound(type) {
-const btnRain = document.getElementById('btn-rain');
-const btnBrown = document.getElementById('btn-brown');
-if (currentSound === type) {
-if (noiseNode) { noiseNode.disconnect(); noiseNode = null; }
-currentSound = null;
-btnRain.classList.remove('playing');
-btnBrown.classList.remove('playing');
-return;
-}
-if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-if (noiseNode) noiseNode.disconnect();
-const bufferSize = 2 * audioCtx.sampleRate;
-const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-const output = noiseBuffer.getChannelData(0);
-let lastOut = 0.0;
-for (let i = 0; i < bufferSize; i++) {
-const white = Math.random() * 2 - 1;
-if (type === 'brown') {
-output[i] = (lastOut + (0.02 * white)) / 1.02;
-lastOut = output[i];
-output[i] *= 1.8;
-} else {
-output[i] = white * 0.15; // Rain-like soft hiss
-}
-}
-noiseNode = audioCtx.createBufferSource();
-noiseNode.buffer = noiseBuffer;
-noiseNode.loop = true;
-const filter = audioCtx.createBiquadFilter();
-filter.type = 'lowpass';
-filter.frequency.value = type === 'rain' ? 850 : 350;
-const gainNode = audioCtx.createGain();
-gainNode.gain.value = 0.25;
-noiseNode.connect(filter);
-filter.connect(gainNode);
-gainNode.connect(audioCtx.destination);
-noiseNode.start(0);
-currentSound = type;
-btnRain.classList.toggle('playing', type === 'rain');
-btnBrown.classList.toggle('playing', type === 'brown');
-}
+  function startGame() {
+    if (gameTimer) return;
+    gameScore = 0; gameTime = 15;
+    document.getElementById('game-overlay').style.display = 'none';
+    const target = document.getElementById('boba-target');
+    target.style.display = 'flex';
+    document.getElementById('game-btn').innerText = 'Đang chơi...';
+    moveTarget();
+
+    gameTimer = setInterval(() => {
+      gameTime--;
+      document.getElementById('game-stats').innerText = `SCORE: ${gameScore} | ${gameTime}S`;
+      if (gameTime <= 0) {
+        clearInterval(gameTimer); gameTimer = null;
+        target.style.display = 'none';
+        const overlay = document.getElementById('game-overlay');
+        overlay.style.display = 'flex';
+        overlay.innerText = `Hết giờ! Bạn bắt được ${gameScore} hạt trân châu!`;
+        document.getElementById('game-btn').innerText = 'Chơi Lại (15 Giây)';
+      }
+    }, 1000);
+  }
+
+  function hitTarget() {
+    if (!gameTimer) return;
+    gameScore++;
+    document.getElementById('game-stats').innerText = `SCORE: ${gameScore} | ${gameTime}S`;
+    moveTarget();
+  }
+
+  // 9. Sweet Notes & Launch Day D-Day
+  const notes = document.getElementById('notes');
+  notes.value = localStorage.getItem('cafe_notes') || '';
+  notes.addEventListener('input', () => localStorage.setItem('cafe_notes', notes.value));
+
+  const dTitle = document.getElementById('dday-title');
+  const dDate = document.getElementById('dday-date');
+  dTitle.value = localStorage.getItem('cafe_dday_t') || 'Launch Day';
+  dDate.value = localStorage.getItem('cafe_dday_d') || '2026-12-31';
+
+  function calcDDay() {
+    localStorage.setItem('cafe_dday_t', dTitle.value);
+    localStorage.setItem('cafe_dday_d', dDate.value);
+    if (!dDate.value) return;
+    const diff = Math.ceil((new Date(dDate.value) - new Date().setHours(0,0,0,0)) / 86400000);
+    document.getElementById('dday-num').innerText = diff > 0 ? `D-${diff}` : (diff === 0 ? "D-DAY" : `D+${Math.abs(diff)}`);
+  }
+  dTitle.addEventListener('input', calcDDay);
+  dDate.addEventListener('change', calcDDay);
+  calcDDay();
+</script>
+</body>
+</html>
